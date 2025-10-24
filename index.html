@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simple Weather App</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="card" role="main">
+      <header>
+        <svg
+          width="36"
+          height="36"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden
+        >
+          <path
+            d="M12 3c.552 0 1 .448 1 1v2a1 1 0 1 1-2 0V4c0-.552.448-1 1-1zM12 18a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.22 5.47a1 1 0 0 1 1.42 0l1.42 1.42a1 1 0 0 1-1.42 1.42L4.22 6.89a1 1 0 0 1 0-1.42zM16.96 15.22a1 1 0 0 1 1.42 0l1.42 1.42a1 1 0 0 1-1.42 1.42l-1.42-1.42a1 1 0 0 1 0-1.42zM3 12c0-.552.448-1 1-1h2a1 1 0 1 1 0 2H4c-.552 0-1-.448-1-1zM18 12c0-.552.448-1 1-1h2a1 1 0 1 1 0 2h-2c-.552 0-1-.448-1-1zM4.22 18.53a1 1 0 0 1 0-1.42l1.42-1.42a1 1 0 0 1 1.42 1.42l-1.42 1.42a1 1 0 0 1-1.42 0zM16.96 8.78a1 1 0 0 1 0-1.42l1.42-1.42a1 1 0 0 1 1.42 1.42l-1.42 1.42a1 1 0 0 1-1.42 0z"
+            fill="#0b72ff"
+          />
+        </svg>
+        <div>
+          <h1>Simple Weather App</h1>
+          <div class="small">
+            Enter a city name, ZIP/postcode or latitude,longitude
+          </div>
+        </div>
+      </header>
+
+      <div class="search" role="search">
+        <input
+          id="locationInput"
+          type="text"
+          placeholder="e.g. London or 94040 or 48.8566,2.3522"
+          aria-label="Location"
+        />
+        <button id="searchBtn">Get Weather</button>
+      </div>
+
+      <div id="loading" class="small" style="margin-top: 12px; display: none">
+        Loading…
+      </div>
+      <div
+        id="error"
+        class="msg"
+        role="alert"
+        aria-live="polite"
+        style="display: none"
+      ></div>
+
+      <section id="output" style="display: none">
+        <div class="result">
+          <div class="icon" aria-hidden>
+            <img id="condIcon" src="" alt="" />
+          </div>
+          <div class="meta">
+            <h2 id="locName">Location</h2>
+            <p id="localTime">Local time</p>
+            <div class="metrics" id="metrics"></div>
+          </div>
+        </div>
+        <div id="extra" style="margin-top: 12px"></div>
+      </section>
+
+      <footer>
+        <div>Powered by WeatherAPI (provided key)</div>
+      </footer>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
